@@ -34,28 +34,28 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build the API image
-        run: docker build --tag cliftin-ci .
+        run: docker build --tag liftin-api-ci .
       - name: Create a compatible read-only fixture database
         run: |
           mkdir .ci-fixture
           node --loader ts-node/esm --input-type=module -e 'import {createTestDb} from "./test/support/db.ts"; createTestDb(".ci-fixture/BelloDataModel.sqlite")'
       - name: Start the API against the fixture database
         run: |
-          docker run --detach --name cliftin-ci --read-only --tmpfs /tmp --publish 127.0.0.1::3000 --env TZ=Etc/UTC --env LIFTIN_DB_PATH=/liftin/BelloDataModel.sqlite --volume "$PWD/.ci-fixture:/liftin:ro" cliftin-ci
+          docker run --detach --name liftin-api-ci --read-only --tmpfs /tmp --publish 127.0.0.1::3000 --env TZ=Etc/UTC --env LIFTIN_DB_PATH=/liftin/BelloDataModel.sqlite --volume "$PWD/.ci-fixture:/liftin:ro" liftin-api-ci
       - name: Check the container health endpoint
         run: |
-          port="$(docker port cliftin-ci 3000/tcp | sed 's/.*://')"
+          port="$(docker port liftin-api-ci 3000/tcp | sed 's/.*://')"
           for attempt in {1..30}; do
             if curl --fail --silent --show-error "http://127.0.0.1:${port}/health" | grep --fixed-strings --quiet '{"status":"ok"}'; then
               exit 0
             fi
             sleep 1
           done
-          docker logs cliftin-ci
+          docker logs liftin-api-ci
           exit 1
       - name: Show container logs on failure
         if: failure()
-        run: docker logs cliftin-ci
+        run: docker logs liftin-api-ci
       - name: Remove the smoke-test container
         if: always()
-        run: docker rm --force cliftin-ci || true
+        run: docker rm --force liftin-api-ci || true

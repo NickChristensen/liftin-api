@@ -9,7 +9,7 @@ declare module 'fastify' {
   }
 }
 
-export type CliftinApp = FastifyInstance<
+export type LiftinApp = FastifyInstance<
   import('fastify').RawServerDefault,
   import('fastify').RawRequestDefaultExpression,
   import('fastify').RawReplyDefaultExpression,

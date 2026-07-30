@@ -1,5 +1,7 @@
+name: liftin-api
+
 services:
-  cliftin:
+  liftin-api:
     build:
       context: .
     environment:

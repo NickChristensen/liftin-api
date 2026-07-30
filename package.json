@@ -1,9 +1,9 @@
 {
-  "name": "@nickchristensen/cliftin",
+  "name": "@nickchristensen/liftin-api",
   "description": "A read-only HTTP API for Liftin' workout data",
   "version": "5.0.0",
   "author": "Nick Christensen",
-  "bugs": "https://github.com/nickchristensen/cliftin/issues",
+  "bugs": "https://github.com/NickChristensen/liftin-api/issues",
   "dependencies": {
     "@fastify/swagger": "^9.8.0",
     "@fastify/type-provider-typebox": "^5.1.0",
@@ -36,12 +36,12 @@
     "node": ">=24.0.0"
   },
   "files": ["./dist", "./openapi.json"],
-  "homepage": "https://github.com/nickchristensen/cliftin",
+  "homepage": "https://github.com/NickChristensen/liftin-api",
   "keywords": ["api", "fastify", "liftin", "sqlite"],
   "license": "MIT",
   "main": "dist/index.js",
   "type": "module",
-  "repository": "nickchristensen/cliftin",
+  "repository": "github:NickChristensen/liftin-api",
   "scripts": {
     "build": "shx rm -rf dist && tsc -b",
     "lint": "eslint",

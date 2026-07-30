@@ -1,6 +1,6 @@
-# Cliftin API
+# Liftin API
 
-Cliftin is a read-only HTTP API for a live [Liftin](https://www.liftin.app/) SQLite database. It exposes program planning, routines, workouts, exercise history, and generated OpenAPI documentation.
+Liftin API is a read-only HTTP API for a live [Liftin](https://www.liftin.app/) SQLite database. It exposes program planning, routines, workouts, exercise history, and generated OpenAPI documentation.
 
 The API has no authentication and does not enable CORS. The supplied Compose configuration publishes it only on loopback, so it is intended for the host machine and trusted local clients.
 
@@ -38,6 +38,13 @@ curl 'http://127.0.0.1:3000/v1/programs/active/next-routine?unit=kg'
 `TZ` is required and must be supplied by the host. `PORT` changes only the loopback host port; the container always listens on `3000`.
 
 The service runs as a non-root user with a read-only container filesystem. It has read-only access to the database directory and does not modify Liftin data.
+
+The Compose project and service are explicitly named `liftin-api`, so running it from another checkout path preserves the same container, network, and volume names. Before the first deployment from this repository, replace the former `cliftin` project to avoid a duplicate service:
+
+```sh
+docker compose -p cliftin down --remove-orphans
+docker compose up --build -d
+```
 
 Do **not** open the database with SQLite immutable mode (for example, `immutable=1`). Immutable mode can ignore WAL state and return stale data. Keep the entire Liftin directory mounted so `BelloDataModel.sqlite`, `BelloDataModel.sqlite-wal`, and `BelloDataModel.sqlite-shm` are visible together.
 

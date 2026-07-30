@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project
-- Name: `cliftin`
+- Name: `liftin-api`
 - Stack: Fastify + TypeBox + TypeScript + `kysely` + `better-sqlite3`
 - Purpose: serve a read-only HTTP API over Liftin workout SQLite data
 

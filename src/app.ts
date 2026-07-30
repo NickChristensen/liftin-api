@@ -2,7 +2,7 @@ import swagger from '@fastify/swagger'
 import {TypeBoxTypeProvider, TypeBoxValidatorCompiler} from '@fastify/type-provider-typebox'
 import Fastify from 'fastify'
 
-import type {AppOptions, CliftinApp} from './http/types.js'
+import type {AppOptions, LiftinApp} from './http/types.js'
 
 import {registerErrorHandlers} from './http/errors.js'
 import {registerFormats} from './http/formats.js'
@@ -12,7 +12,7 @@ import {routineRoutes} from './routes/routines.js'
 import {systemRoutes} from './routes/system.js'
 import {workoutRoutes} from './routes/workouts.js'
 
-export async function buildApp({closeDb, db}: AppOptions): Promise<CliftinApp> {
+export async function buildApp({closeDb, db}: AppOptions): Promise<LiftinApp> {
   registerFormats()
   const app = Fastify({logger: true}).withTypeProvider<TypeBoxTypeProvider>()
   app.setValidatorCompiler(TypeBoxValidatorCompiler)
@@ -29,7 +29,7 @@ export async function buildApp({closeDb, db}: AppOptions): Promise<CliftinApp> {
           identifier: 'MIT',
           name: 'MIT',
         },
-        title: 'Cliftin API',
+        title: 'Liftin API',
         version: '1.0.0',
       },
       openapi: '3.1.2',
